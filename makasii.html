@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Konfirmasi pengiriman pesan dari portofolio Casey Seagle">
+  <title>Pesan Terkirim!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0ea5a4',
+            accent: '#7c3aed'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .animate-fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <noscript>
+    <meta http-equiv="refresh" content="5;url=/index.html">
+  </noscript>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+  <main class="text-center px-6" role="main">
+    <div class="bg-white p-8 rounded-2xl shadow-lg inline-block animate-fade-in">
+      <div class="flex justify-center mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-primary animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2l4-4m5 2a9 9 0 11-18 0a9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800">Terima Kasih!</h1>
+      <p class="mt-3 text-gray-600">Pesanmu sudah berhasil dikirim. Saya akan segera membalas secepatnya.</p>
+      <p class="mt-2 text-sm text-gray-500" id="countdown" aria-live="polite">
+        Anda akan diarahkan kembali dalam <span id="timer">5</span> detik...
+      </p>
+      <a href="/index.html" class="inline-block mt-6 bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-accent transition">
+        Kembali ke Beranda
+      </a>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const timerElement = document.getElementById('timer');
+      const countdownElement = document.getElementById('countdown');
+      if (!timerElement || !countdownElement) return console.error('Elemen timer/countdown tidak ditemukan.');
+
+      let countdown = 5;
+      const interval = setInterval(() => {
+        countdown--;
+        timerElement.textContent = countdown;
+        if (countdown <= 0) {
+          clearInterval(interval);
+          try {
+            window.location.href = '/index.html';
+          } catch (error) {
+            console.error('Gagal redirect:', error);
+            countdownElement.textContent = 'Klik link di bawah untuk kembali.';
+          }
+        }
+      }, 1000);
+    })();
+  </script>
+
+</body>
+</html>
